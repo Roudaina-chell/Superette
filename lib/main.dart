@@ -49,7 +49,7 @@ class _LoginPageState extends State<LoginPage> {
         'createdAt': DateTime.now().toIso8601String(),
       });
     }
-    
+
     // Vérifier si un utilisateur est déjà connecté
     final currentUser = currentUserBox.get('user');
     if (currentUser != null) {
@@ -58,7 +58,8 @@ class _LoginPageState extends State<LoginPage> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => HomePage(userType: user['type'], username: user['username']),
+            builder: (context) =>
+                HomePage(userType: user['type'], username: user['username']),
           ),
         );
       });
@@ -86,7 +87,7 @@ class _LoginPageState extends State<LoginPage> {
     await Future.delayed(Duration(milliseconds: 500));
 
     final userData = usersBox.get(username);
-    
+
     if (userData == null) {
       setState(() {
         errorMessage = 'Utilisateur non trouvé';
@@ -96,7 +97,7 @@ class _LoginPageState extends State<LoginPage> {
     }
 
     final user = Map<String, dynamic>.from(userData);
-    
+
     if (user['password'] != password) {
       setState(() {
         errorMessage = 'Mot de passe incorrect';
@@ -116,7 +117,8 @@ class _LoginPageState extends State<LoginPage> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => HomePage(userType: user['type'], username: username),
+        builder: (context) =>
+            HomePage(userType: user['type'], username: username),
       ),
     );
   }
@@ -153,7 +155,7 @@ class _LoginPageState extends State<LoginPage> {
                 style: TextStyle(fontSize: 16, color: Colors.grey),
               ),
               SizedBox(height: 40),
-              
+
               // Champ nom d'utilisateur
               TextField(
                 controller: usernameController,
@@ -166,7 +168,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
               SizedBox(height: 20),
-              
+
               // Champ mot de passe
               TextField(
                 controller: passwordController,
@@ -179,7 +181,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ),
-              
+
               // Message d'erreur
               if (errorMessage.isNotEmpty)
                 Padding(
@@ -189,9 +191,9 @@ class _LoginPageState extends State<LoginPage> {
                     style: TextStyle(color: Colors.red),
                   ),
                 ),
-              
+
               SizedBox(height: 30),
-              
+
               // Bouton de connexion
               SizedBox(
                 width: double.infinity,
@@ -210,18 +212,17 @@ class _LoginPageState extends State<LoginPage> {
                           width: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              Colors.white,
+                            ),
                           ),
                         )
-                      : Text(
-                          'Se connecter',
-                          style: TextStyle(fontSize: 18),
-                        ),
+                      : Text('Se connecter', style: TextStyle(fontSize: 18)),
                 ),
               ),
-              
+
               SizedBox(height: 15),
-              
+
               // Bouton d'inscription
               SizedBox(
                 width: double.infinity,
@@ -240,9 +241,9 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ),
-              
+
               SizedBox(height: 20),
-              
+
               // Informations de connexion par défaut
               Card(
                 color: Colors.green[50],
@@ -286,14 +287,15 @@ class RegisterPage extends StatefulWidget {
 class _RegisterPageState extends State<RegisterPage> {
   final Box usersBox = Hive.box('users');
   final Box currentUserBox = Hive.box('current_user');
-  
+
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
   final TextEditingController addressController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
-  
+
   String errorMessage = '';
   bool isLoading = false;
 
@@ -311,7 +313,10 @@ class _RegisterPageState extends State<RegisterPage> {
     final email = emailController.text.trim();
 
     // Validation
-    if (username.isEmpty || password.isEmpty || confirmPassword.isEmpty || address.isEmpty) {
+    if (username.isEmpty ||
+        password.isEmpty ||
+        confirmPassword.isEmpty ||
+        address.isEmpty) {
       setState(() {
         errorMessage = 'Veuillez remplir tous les champs obligatoires (*)';
         isLoading = false;
@@ -359,7 +364,7 @@ class _RegisterPageState extends State<RegisterPage> {
     };
 
     usersBox.put(username, newUser);
-    
+
     // Connecter automatiquement l'utilisateur
     currentUserBox.put('user', newUser);
 
@@ -385,10 +390,7 @@ class _RegisterPageState extends State<RegisterPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Créer un compte client'),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: goToLogin,
-        ),
+        leading: IconButton(icon: Icon(Icons.arrow_back), onPressed: goToLogin),
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
@@ -410,7 +412,7 @@ class _RegisterPageState extends State<RegisterPage> {
               style: TextStyle(fontSize: 16, color: Colors.grey),
             ),
             SizedBox(height: 30),
-            
+
             // Formulaire d'inscription
             TextField(
               controller: usernameController,
@@ -423,7 +425,7 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
             ),
             SizedBox(height: 15),
-            
+
             TextField(
               controller: emailController,
               decoration: InputDecoration(
@@ -436,7 +438,7 @@ class _RegisterPageState extends State<RegisterPage> {
               keyboardType: TextInputType.emailAddress,
             ),
             SizedBox(height: 15),
-            
+
             TextField(
               controller: phoneController,
               decoration: InputDecoration(
@@ -449,7 +451,7 @@ class _RegisterPageState extends State<RegisterPage> {
               keyboardType: TextInputType.phone,
             ),
             SizedBox(height: 15),
-            
+
             TextField(
               controller: addressController,
               decoration: InputDecoration(
@@ -463,7 +465,7 @@ class _RegisterPageState extends State<RegisterPage> {
               maxLines: 2,
             ),
             SizedBox(height: 15),
-            
+
             TextField(
               controller: passwordController,
               obscureText: true,
@@ -477,7 +479,7 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
             ),
             SizedBox(height: 15),
-            
+
             TextField(
               controller: confirmPasswordController,
               obscureText: true,
@@ -489,19 +491,16 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
               ),
             ),
-            
+
             // Message d'erreur
             if (errorMessage.isNotEmpty)
               Padding(
                 padding: EdgeInsets.only(top: 10),
-                child: Text(
-                  errorMessage,
-                  style: TextStyle(color: Colors.red),
-                ),
+                child: Text(errorMessage, style: TextStyle(color: Colors.red)),
               ),
-            
+
             SizedBox(height: 30),
-            
+
             // Bouton d'inscription
             SizedBox(
               width: double.infinity,
@@ -520,18 +519,17 @@ class _RegisterPageState extends State<RegisterPage> {
                         width: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Colors.white,
+                          ),
                         ),
                       )
-                    : Text(
-                        'Créer mon compte',
-                        style: TextStyle(fontSize: 18),
-                      ),
+                    : Text('Créer mon compte', style: TextStyle(fontSize: 18)),
               ),
             ),
-            
+
             SizedBox(height: 20),
-            
+
             // Lien vers la connexion
             Center(
               child: TextButton(
@@ -542,9 +540,9 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
               ),
             ),
-            
+
             SizedBox(height: 20),
-            
+
             // Informations
             Card(
               color: Colors.blue[50],
@@ -616,7 +614,7 @@ class _HomePageState extends State<HomePage> {
   void logout() {
     // Supprimer l'utilisateur connecté
     currentUserBox.delete('user');
-    
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => LoginPage()),
@@ -630,7 +628,7 @@ class _HomePageState extends State<HomePage> {
         ProductsPage(username: widget.username)
       else
         VentePage(username: widget.username),
-      
+
       ProfilePage(
         username: widget.username,
         userType: widget.userType,
@@ -642,12 +640,22 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Row(
           children: [
-            Icon(widget.userType == 'admin' ? Icons.admin_panel_settings : Icons.shopping_cart),
+            Icon(
+              widget.userType == 'admin'
+                  ? Icons.admin_panel_settings
+                  : Icons.shopping_cart,
+            ),
             SizedBox(width: 10),
-            Text(widget.userType == 'admin' ? 'Mode Administrateur' : 'Mode Client'),
+            Text(
+              widget.userType == 'admin'
+                  ? 'Mode Administrateur'
+                  : 'Mode Client',
+            ),
           ],
         ),
-        backgroundColor: widget.userType == 'admin' ? Colors.green[700] : Colors.blue[700],
+        backgroundColor: widget.userType == 'admin'
+            ? Colors.green[700]
+            : Colors.blue[700],
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
@@ -674,11 +682,11 @@ class _HomePageState extends State<HomePage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(timeString, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
                   Text(
-                    widget.username,
-                    style: TextStyle(fontSize: 12),
+                    timeString,
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                   ),
+                  Text(widget.username, style: TextStyle(fontSize: 12)),
                 ],
               ),
             ),
@@ -695,13 +703,12 @@ class _HomePageState extends State<HomePage> {
         },
         items: [
           BottomNavigationBarItem(
-            icon: Icon(widget.userType == 'admin' ? Icons.inventory : Icons.shop),
+            icon: Icon(
+              widget.userType == 'admin' ? Icons.inventory : Icons.shop,
+            ),
             label: widget.userType == 'admin' ? 'Produits' : 'Acheter',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profil',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
         ],
       ),
     );
@@ -752,20 +759,36 @@ class _ProductsPageState extends State<ProductsPage> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text("Modifier le produit", style: TextStyle(color: Colors.green[700])),
+        title: Text(
+          "Modifier le produit",
+          style: TextStyle(color: Colors.green[700]),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextField(controller: nameController, decoration: InputDecoration(labelText: 'Nom')),
-            TextField(controller: priceController, decoration: InputDecoration(labelText: 'Prix'), keyboardType: TextInputType.number),
-            TextField(controller: quantityController, decoration: InputDecoration(labelText: 'Quantité'), keyboardType: TextInputType.number),
+            TextField(
+              controller: nameController,
+              decoration: InputDecoration(labelText: 'Nom'),
+            ),
+            TextField(
+              controller: priceController,
+              decoration: InputDecoration(labelText: 'Prix'),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: quantityController,
+              decoration: InputDecoration(labelText: 'Quantité'),
+              keyboardType: TextInputType.number,
+            ),
           ],
         ),
         actions: [
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
             ),
             onPressed: () {
               final String name = nameController.text.trim();
@@ -773,7 +796,11 @@ class _ProductsPageState extends State<ProductsPage> {
               final int? quantity = int.tryParse(quantityController.text);
 
               if (name.isNotEmpty && price != null && quantity != null) {
-                productsBox.putAt(index, {'name': name, 'price': price, 'quantity': quantity});
+                productsBox.putAt(index, {
+                  'name': name,
+                  'price': price,
+                  'quantity': quantity,
+                });
                 setState(() {});
               }
               nameController.clear();
@@ -783,7 +810,10 @@ class _ProductsPageState extends State<ProductsPage> {
             },
             child: Text("Modifier"),
           ),
-          TextButton(onPressed: () => Navigator.pop(context), child: Text("Annuler")),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text("Annuler"),
+          ),
         ],
       ),
     );
@@ -815,17 +845,47 @@ class _ProductsPageState extends State<ProductsPage> {
                       children: [
                         Text(
                           "Gestion des Produits",
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.green[700]),
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green[700],
+                          ),
                         ),
                         SizedBox(height: 10),
-                        TextField(controller: nameController, decoration: InputDecoration(labelText: "Nom du produit", border: OutlineInputBorder())),
+                        TextField(
+                          controller: nameController,
+                          decoration: InputDecoration(
+                            labelText: "Nom du produit",
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
                         SizedBox(height: 10),
-                        TextField(controller: priceController, decoration: InputDecoration(labelText: "Prix", border: OutlineInputBorder()), keyboardType: TextInputType.number),
+                        TextField(
+                          controller: priceController,
+                          decoration: InputDecoration(
+                            labelText: "Prix",
+                            border: OutlineInputBorder(),
+                          ),
+                          keyboardType: TextInputType.number,
+                        ),
                         SizedBox(height: 10),
-                        TextField(controller: quantityController, decoration: InputDecoration(labelText: "Quantité", border: OutlineInputBorder()), keyboardType: TextInputType.number),
+                        TextField(
+                          controller: quantityController,
+                          decoration: InputDecoration(
+                            labelText: "Quantité",
+                            border: OutlineInputBorder(),
+                          ),
+                          keyboardType: TextInputType.number,
+                        ),
                         SizedBox(height: 10),
                         ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(backgroundColor: Colors.green, minimumSize: Size(double.infinity, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green,
+                            minimumSize: Size(double.infinity, 50),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
                           onPressed: addProduct,
                           icon: Icon(Icons.add),
                           label: Text("Ajouter produit"),
@@ -840,7 +900,11 @@ class _ProductsPageState extends State<ProductsPage> {
                     alignment: Alignment.centerRight,
                     child: Text(
                       "Valeur totale stock: ${getTotalStock().toStringAsFixed(2)} \$",
-                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blueAccent, fontSize: 16),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blueAccent,
+                        fontSize: 16,
+                      ),
                     ),
                   ),
                 ),
@@ -856,30 +920,51 @@ class _ProductsPageState extends State<ProductsPage> {
                         Icon(Icons.inventory, size: 60, color: Colors.grey),
                         SizedBox(height: 20),
                         Text("Aucun produit disponible"),
-                        Text("Ajoutez des produits pour commencer", style: TextStyle(color: Colors.grey)),
+                        Text(
+                          "Ajoutez des produits pour commencer",
+                          style: TextStyle(color: Colors.grey),
+                        ),
                       ],
                     ),
                   )
                 : ListView.builder(
                     itemCount: productsBox.length,
                     itemBuilder: (context, index) {
-                      final product = Map<String, dynamic>.from(productsBox.getAt(index));
+                      final product = Map<String, dynamic>.from(
+                        productsBox.getAt(index),
+                      );
                       return Card(
-                        margin: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        margin: EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
                         color: Colors.green[50],
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                         child: ListTile(
                           leading: CircleAvatar(
                             backgroundColor: Colors.green[100],
                             child: Text(product['name'][0].toUpperCase()),
                           ),
-                          title: Text(product['name'], style: TextStyle(fontWeight: FontWeight.bold)),
-                          subtitle: Text("Prix: ${product['price']} \$ | Qté: ${product['quantity']}"),
+                          title: Text(
+                            product['name'],
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(
+                            "Prix: ${product['price']} \$ | Qté: ${product['quantity']}",
+                          ),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              IconButton(icon: Icon(Icons.edit, color: Colors.blue), onPressed: () => editProduct(index)),
-                              IconButton(icon: Icon(Icons.delete, color: Colors.red), onPressed: () => deleteProduct(index)),
+                              IconButton(
+                                icon: Icon(Icons.edit, color: Colors.blue),
+                                onPressed: () => editProduct(index),
+                              ),
+                              IconButton(
+                                icon: Icon(Icons.delete, color: Colors.red),
+                                onPressed: () => deleteProduct(index),
+                              ),
                             ],
                           ),
                         ),
@@ -918,7 +1003,9 @@ class _VentePageState extends State<VentePage> {
 
   void addToPanier(int productIndex) {
     final product = Map<String, dynamic>.from(productsBox.getAt(productIndex));
-    final TextEditingController qtyController = TextEditingController(text: "1");
+    final TextEditingController qtyController = TextEditingController(
+      text: "1",
+    );
 
     showDialog(
       context: context,
@@ -946,16 +1033,21 @@ class _VentePageState extends State<VentePage> {
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(qty! > product['quantity'] ? 
-                      "Stock insuffisant! Il reste ${product['quantity']}" : 
-                      "Quantité invalide !"),
+                    content: Text(
+                      qty! > product['quantity']
+                          ? "Stock insuffisant! Il reste ${product['quantity']}"
+                          : "Quantité invalide !",
+                    ),
                   ),
                 );
               }
             },
             child: Text("Ajouter au panier"),
           ),
-          TextButton(onPressed: () => Navigator.pop(context), child: Text("Annuler")),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text("Annuler"),
+          ),
         ],
       ),
     );
@@ -976,8 +1068,9 @@ class _VentePageState extends State<VentePage> {
     final address = user?['address'] ?? 'Adresse non spécifiée';
 
     // Copie du panier avant modification
-    final List<Map<String, dynamic>> panierCopie =
-        panier.map((e) => Map<String, dynamic>.from(e)).toList();
+    final List<Map<String, dynamic>> panierCopie = panier
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
     final double totalCopie = totalPanier;
 
     // Mise à jour du stock
@@ -997,7 +1090,7 @@ class _VentePageState extends State<VentePage> {
         'address': address,
         'delivered': false,
       };
-      
+
       List orders = user['orders'] ?? [];
       orders.add(order);
       user['orders'] = orders;
@@ -1038,11 +1131,21 @@ class _VentePageState extends State<VentePage> {
                   children: [
                     Text(
                       "Achat Client",
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.blue[700]),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blue[700],
+                      ),
                     ),
                     SizedBox(height: 10),
-                    Text("Bienvenue ${widget.username}", style: TextStyle(fontSize: 16)),
-                    Text("Sélectionnez les produits à acheter", style: TextStyle(color: Colors.grey)),
+                    Text(
+                      "Bienvenue ${widget.username}",
+                      style: TextStyle(fontSize: 16),
+                    ),
+                    Text(
+                      "Sélectionnez les produits à acheter",
+                      style: TextStyle(color: Colors.grey),
+                    ),
                   ],
                 ),
               ),
@@ -1057,7 +1160,13 @@ class _VentePageState extends State<VentePage> {
                     children: [
                       Padding(
                         padding: EdgeInsets.all(8),
-                        child: Text("Produits disponibles", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                        child: Text(
+                          "Produits disponibles",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
                       ),
                       Expanded(
                         child: productsBox.isEmpty
@@ -1065,27 +1174,54 @@ class _VentePageState extends State<VentePage> {
                             : ListView.builder(
                                 itemCount: productsBox.length,
                                 itemBuilder: (context, index) {
-                                  final product = Map<String, dynamic>.from(productsBox.getAt(index));
+                                  final product = Map<String, dynamic>.from(
+                                    productsBox.getAt(index),
+                                  );
                                   final bool enStock = product['quantity'] > 0;
-                                  
+
                                   return Card(
-                                    margin: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                    color: enStock ? Colors.green[50] : Colors.grey[200],
+                                    margin: EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
+                                    color: enStock
+                                        ? Colors.green[50]
+                                        : Colors.grey[200],
                                     child: ListTile(
                                       leading: Icon(
-                                        enStock ? Icons.check_circle : Icons.remove_circle,
-                                        color: enStock ? Colors.green : Colors.grey,
+                                        enStock
+                                            ? Icons.check_circle
+                                            : Icons.remove_circle,
+                                        color: enStock
+                                            ? Colors.green
+                                            : Colors.grey,
                                       ),
-                                      title: Text(product['name'], style: TextStyle(
-                                        color: enStock ? Colors.black : Colors.grey,
-                                      )),
+                                      title: Text(
+                                        product['name'],
+                                        style: TextStyle(
+                                          color: enStock
+                                              ? Colors.black
+                                              : Colors.grey,
+                                        ),
+                                      ),
                                       subtitle: Text(
                                         "Prix: ${product['price']} \$ | Qté: ${product['quantity']}",
-                                        style: TextStyle(color: enStock ? Colors.black : Colors.grey),
+                                        style: TextStyle(
+                                          color: enStock
+                                              ? Colors.black
+                                              : Colors.grey,
+                                        ),
                                       ),
                                       trailing: IconButton(
-                                        icon: Icon(Icons.add_shopping_cart, color: enStock ? Colors.orange : Colors.grey),
-                                        onPressed: enStock ? () => addToPanier(index) : null,
+                                        icon: Icon(
+                                          Icons.add_shopping_cart,
+                                          color: enStock
+                                              ? Colors.orange
+                                              : Colors.grey,
+                                        ),
+                                        onPressed: enStock
+                                            ? () => addToPanier(index)
+                                            : null,
                                       ),
                                     ),
                                   );
@@ -1095,16 +1231,22 @@ class _VentePageState extends State<VentePage> {
                     ],
                   ),
                 ),
-                
+
                 VerticalDivider(),
-                
+
                 // Colonne du panier
                 Expanded(
                   child: Column(
                     children: [
                       Padding(
                         padding: EdgeInsets.all(8),
-                        child: Text("Panier", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                        child: Text(
+                          "Panier",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
                       ),
                       Expanded(
                         child: panier.isEmpty
@@ -1112,10 +1254,17 @@ class _VentePageState extends State<VentePage> {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(Icons.shopping_cart_outlined, size: 60, color: Colors.grey),
+                                    Icon(
+                                      Icons.shopping_cart_outlined,
+                                      size: 60,
+                                      color: Colors.grey,
+                                    ),
                                     SizedBox(height: 20),
                                     Text("Votre panier est vide"),
-                                    Text("Ajoutez des produits depuis la liste", style: TextStyle(color: Colors.grey)),
+                                    Text(
+                                      "Ajoutez des produits depuis la liste",
+                                      style: TextStyle(color: Colors.grey),
+                                    ),
                                   ],
                                 ),
                               )
@@ -1124,7 +1273,10 @@ class _VentePageState extends State<VentePage> {
                                 itemBuilder: (context, index) {
                                   final item = panier[index];
                                   return Card(
-                                    margin: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                    margin: EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
                                     color: Colors.blue[50],
                                     child: ListTile(
                                       leading: CircleAvatar(
@@ -1132,15 +1284,23 @@ class _VentePageState extends State<VentePage> {
                                         child: Text((index + 1).toString()),
                                       ),
                                       title: Text(item['name']),
-                                      subtitle: Text("${item['quantity']} x ${item['price']} \$"),
+                                      subtitle: Text(
+                                        "${item['quantity']} x ${item['price']} \$",
+                                      ),
                                       trailing: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Text("${(item['quantity'] * item['price']).toStringAsFixed(2)} \$"),
+                                          Text(
+                                            "${(item['quantity'] * item['price']).toStringAsFixed(2)} \$",
+                                          ),
                                           SizedBox(width: 10),
                                           IconButton(
-                                            icon: Icon(Icons.delete, color: Colors.red),
-                                            onPressed: () => removeFromPanier(index),
+                                            icon: Icon(
+                                              Icons.delete,
+                                              color: Colors.red,
+                                            ),
+                                            onPressed: () =>
+                                                removeFromPanier(index),
                                           ),
                                         ],
                                       ),
@@ -1149,7 +1309,7 @@ class _VentePageState extends State<VentePage> {
                                 },
                               ),
                       ),
-                      
+
                       if (panier.isNotEmpty) ...[
                         Divider(),
                         Padding(
@@ -1157,12 +1317,20 @@ class _VentePageState extends State<VentePage> {
                           child: Column(
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text("Total:", style: TextStyle(fontSize: 18)),
+                                  Text(
+                                    "Total:",
+                                    style: TextStyle(fontSize: 18),
+                                  ),
                                   Text(
                                     "${totalPanier.toStringAsFixed(2)} \$",
-                                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.green[700]),
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.green[700],
+                                    ),
                                   ),
                                 ],
                               ),
@@ -1215,22 +1383,24 @@ class ProfilePage extends StatelessWidget {
     final Box usersBox = Hive.box('users');
     final userData = usersBox.get(username);
     final user = userData != null ? Map<String, dynamic>.from(userData) : null;
-    
+
     // Récupérer l'historique des commandes pour les clients
     List<dynamic> orders = [];
     int totalOrders = 0;
     double totalSpent = 0;
-    
+
     if (userType == 'client' && user != null && user['orders'] != null) {
       orders = user['orders'];
       totalOrders = orders.length;
       for (var order in orders) {
         if (order is Map && order['total'] != null) {
-          totalSpent += (order['total'] is double ? order['total'] : double.parse(order['total'].toString()));
+          totalSpent += (order['total'] is double
+              ? order['total']
+              : double.parse(order['total'].toString()));
         }
       }
     }
-    
+
     return Scaffold(
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20),
@@ -1244,17 +1414,26 @@ class ProfilePage extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 60,
-                      backgroundColor: userType == 'admin' ? Colors.green[100] : Colors.blue[100],
+                      backgroundColor: userType == 'admin'
+                          ? Colors.green[100]
+                          : Colors.blue[100],
                       child: Icon(
-                        userType == 'admin' ? Icons.admin_panel_settings : Icons.person,
+                        userType == 'admin'
+                            ? Icons.admin_panel_settings
+                            : Icons.person,
                         size: 50,
-                        color: userType == 'admin' ? Colors.green[700] : Colors.blue[700],
+                        color: userType == 'admin'
+                            ? Colors.green[700]
+                            : Colors.blue[700],
                       ),
                     ),
                     SizedBox(height: 20),
                     Text(
                       username,
-                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     SizedBox(height: 10),
                     Chip(
@@ -1262,15 +1441,17 @@ class ProfilePage extends StatelessWidget {
                         userType == 'admin' ? 'Administrateur' : 'Client',
                         style: TextStyle(color: Colors.white),
                       ),
-                      backgroundColor: userType == 'admin' ? Colors.green : Colors.blue,
+                      backgroundColor: userType == 'admin'
+                          ? Colors.green
+                          : Colors.blue,
                     ),
                   ],
                 ),
               ),
             ),
-            
+
             SizedBox(height: 20),
-            
+
             // Informations personnelles
             Card(
               child: Column(
@@ -1293,7 +1474,9 @@ class ProfilePage extends StatelessWidget {
                     ListTile(
                       leading: Icon(Icons.category),
                       title: Text("Type de compte"),
-                      subtitle: Text(userType == 'admin' ? 'Administrateur' : 'Client'),
+                      subtitle: Text(
+                        userType == 'admin' ? 'Administrateur' : 'Client',
+                      ),
                     ),
                     if (user['email'] != null)
                       ListTile(
@@ -1321,8 +1504,12 @@ class ProfilePage extends StatelessWidget {
                               builder: (context) => AlertDialog(
                                 title: Text("Modifier l'adresse"),
                                 content: TextField(
-                                  controller: TextEditingController(text: user['address']),
-                                  decoration: InputDecoration(labelText: 'Nouvelle adresse'),
+                                  controller: TextEditingController(
+                                    text: user['address'],
+                                  ),
+                                  decoration: InputDecoration(
+                                    labelText: 'Nouvelle adresse',
+                                  ),
                                   maxLines: 2,
                                 ),
                                 actions: [
@@ -1332,11 +1519,16 @@ class ProfilePage extends StatelessWidget {
                                   ),
                                   ElevatedButton(
                                     onPressed: () {
-                                      user['address'] = user['address']; // À modifier avec un vrai champ
+                                      user['address'] =
+                                          user['address']; // À modifier avec un vrai champ
                                       usersBox.put(username, user);
                                       Navigator.pop(context);
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(content: Text('Adresse mise à jour')),
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          content: Text('Adresse mise à jour'),
+                                        ),
                                       );
                                     },
                                     child: Text('Enregistrer'),
@@ -1350,15 +1542,19 @@ class ProfilePage extends StatelessWidget {
                     ListTile(
                       leading: Icon(Icons.calendar_today),
                       title: Text("Compte créé le"),
-                      subtitle: Text(user['createdAt'] != null 
-                        ? DateTime.parse(user['createdAt']).toString().split(' ')[0]
-                        : 'Date inconnue'),
+                      subtitle: Text(
+                        user['createdAt'] != null
+                            ? DateTime.parse(
+                                user['createdAt'],
+                              ).toString().split(' ')[0]
+                            : 'Date inconnue',
+                      ),
                     ),
                   ],
                 ],
               ),
             ),
-            
+
             // Statistiques pour les clients
             if (userType == 'client') ...[
               SizedBox(height: 20),
@@ -1383,7 +1579,11 @@ class ProfilePage extends StatelessWidget {
                             children: [
                               Text(
                                 totalOrders.toString(),
-                                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.blue),
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.blue,
+                                ),
                               ),
                               Text('Commandes'),
                             ],
@@ -1392,7 +1592,11 @@ class ProfilePage extends StatelessWidget {
                             children: [
                               Text(
                                 totalSpent.toStringAsFixed(2) + ' \$',
-                                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.green),
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.green,
+                                ),
                               ),
                               Text('Total dépensé'),
                             ],
@@ -1403,7 +1607,7 @@ class ProfilePage extends StatelessWidget {
                   ],
                 ),
               ),
-              
+
               // Historique des commandes récentes
               if (orders.isNotEmpty) ...[
                 SizedBox(height: 20),
@@ -1420,18 +1624,29 @@ class ProfilePage extends StatelessWidget {
                       ),
                       Divider(),
                       ...orders.reversed.take(3).map((order) {
-                        final orderMap = order is Map ? Map<String, dynamic>.from(order) : {};
-                        final date = orderMap['date'] != null 
-                          ? DateTime.parse(orderMap['date']).toString().split('.')[0]
-                          : 'Date inconnue';
-                        final total = orderMap['total']?.toStringAsFixed(2) ?? '0.00';
-                        
+                        final orderMap = order is Map
+                            ? Map<String, dynamic>.from(order)
+                            : {};
+                        final date = orderMap['date'] != null
+                            ? DateTime.parse(
+                                orderMap['date'],
+                              ).toString().split('.')[0]
+                            : 'Date inconnue';
+                        final total =
+                            orderMap['total']?.toStringAsFixed(2) ?? '0.00';
+
                         return ListTile(
                           title: Text('Commande du ${date.split(' ')[0]}'),
                           subtitle: Text('Total: ${total} \$'),
                           trailing: Chip(
-                            label: Text(orderMap['delivered'] == true ? 'Livré' : 'En attente'),
-                            backgroundColor: orderMap['delivered'] == true ? Colors.green : Colors.orange,
+                            label: Text(
+                              orderMap['delivered'] == true
+                                  ? 'Livré'
+                                  : 'En attente',
+                            ),
+                            backgroundColor: orderMap['delivered'] == true
+                                ? Colors.green
+                                : Colors.orange,
                           ),
                         );
                       }).toList(),
@@ -1450,9 +1665,9 @@ class ProfilePage extends StatelessWidget {
                 ),
               ],
             ],
-            
+
             SizedBox(height: 40),
-            
+
             // Bouton de déconnexion
             SizedBox(
               width: double.infinity,
@@ -1469,7 +1684,7 @@ class ProfilePage extends StatelessWidget {
                 ),
               ),
             ),
-            
+
             SizedBox(height: 20),
           ],
         ),
@@ -1495,7 +1710,7 @@ class EtiquettePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
-    
+
     return Scaffold(
       appBar: AppBar(
         title: Text("Ticket de caisse"),
@@ -1542,11 +1757,11 @@ class EtiquettePage extends StatelessWidget {
                 Divider(thickness: 2),
               ],
             ),
-            
+
             // Liste des articles
             ...panier.map((item) {
               final subtotal = item['quantity'] * item['price'];
-              
+
               return Column(
                 children: [
                   Row(
@@ -1558,7 +1773,9 @@ class EtiquettePage extends StatelessWidget {
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
-                      Text("${item['quantity']} x ${item['price'].toStringAsFixed(2)}"),
+                      Text(
+                        "${item['quantity']} x ${item['price'].toStringAsFixed(2)}",
+                      ),
                     ],
                   ),
                   Row(
@@ -1575,7 +1792,7 @@ class EtiquettePage extends StatelessWidget {
                 ],
               );
             }).toList(),
-            
+
             // Total
             Column(
               children: [
@@ -1585,15 +1802,22 @@ class EtiquettePage extends StatelessWidget {
                   children: [
                     Text(
                       "TOTAL:",
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     Text(
                       "${total.toStringAsFixed(2)} \$",
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.green[700]),
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.green[700],
+                      ),
                     ),
                   ],
                 ),
-                
+
                 // Informations de livraison
                 if (address.isNotEmpty) ...[
                   SizedBox(height: 20),
@@ -1630,29 +1854,29 @@ class EtiquettePage extends StatelessWidget {
                           SizedBox(height: 10),
                           Text(
                             "Délai de livraison estimé: 1-2 jours",
-                            style: TextStyle(fontStyle: FontStyle.italic, color: Colors.grey),
+                            style: TextStyle(
+                              fontStyle: FontStyle.italic,
+                              color: Colors.grey,
+                            ),
                           ),
                         ],
                       ),
                     ),
                   ),
                 ],
-                
+
                 Divider(thickness: 2),
                 SizedBox(height: 20),
                 Text(
                   "Merci de votre visite !",
                   style: TextStyle(fontStyle: FontStyle.italic),
                 ),
-                Text(
-                  "À bientôt !",
-                  style: TextStyle(color: Colors.grey),
-                ),
+                Text("À bientôt !", style: TextStyle(color: Colors.grey)),
               ],
             ),
-            
+
             SizedBox(height: 30),
-            
+
             // Boutons d'action
             Row(
               children: [
